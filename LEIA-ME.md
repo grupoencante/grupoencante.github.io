@@ -13,7 +13,7 @@ não precisa instalar nada, não tem servidor e não tem banco de dados.
 | `assets/css/style.css` | As cores, fontes e o formato da página. Não precisa mexer |
 | `imagens/` | **Onde você coloca as suas fotos e vídeos** |
 | `imagens/site/` | Fotos já recortadas e usadas na página (topo, Davi, Maria Clara) |
-| `imagens/icones/` | Os ícones dos instrumentos, já tratados |
+| `imagens/icones/` | Ícones de reserva para formações sem foto |
 | `assets/fotos/` | Imagem de pré-visualização do link (a que aparece no WhatsApp) |
 | `assets/icones/` | O ícone que aparece na aba do navegador |
 
@@ -86,8 +86,8 @@ Tudo isso está no `assets/js/config.js`, com comentário explicando cada parte.
   `depoimentos: []`. Só publique com autorização do casal.
 - **Formações:** ficam em três partes do config. `bases` são Essencial e
   Harmonia (etapa 1); `destaques` são Metais, Violino e Metais e violino
-  (etapa 2); `completo` é o Encante Completo, o da faixa azul com o selo.
-  Em todas dá para mudar nome, formação e descrição. Lembre: **nenhum preço
+  (etapa 2); `completo` é o Encante Completo, o da faixa azul com a foto do grupo.
+  Em todas dá para mudar nome, formação, descrição, foto (campo `foto`) e texto alternativo (campo `fotoAlt`). Lembre: **nenhum preço
   na página**, nem "a partir de".
 
 ## 7. Se uma alteração não aparecer no site publicado
@@ -97,13 +97,13 @@ vezes continuam mostrando a versão antiga. Por isso o `index.html` tem um
 número de versão nos endereços dos arquivos, assim:
 
 ```
-<link rel="stylesheet" href="assets/css/style.css?v=4">
-<script defer src="assets/js/config.js?v=4"></script>
-<script defer src="assets/js/app.js?v=4"></script>
+<link rel="stylesheet" href="assets/css/style.css?v=5">
+<script defer src="assets/js/config.js?v=5"></script>
+<script defer src="assets/js/app.js?v=5"></script>
 ```
 
 Quando precisar atualizar o cache, aumente os três números de versão
-juntos, por exemplo de `?v=4` para `?v=5`.
+juntos, por exemplo de `?v=5` para `?v=6`.
 
 ## 8. Marcas de revisão
 

@@ -123,28 +123,24 @@ const CONFIG = {
   inclusos: [
     {
       titulo: "Celebração ou missa",
-      texto: "Na missa, também preparamos os cantos da liturgia.",
-      icone: "aliancas"
+      texto: "Na missa, também preparamos os cantos da liturgia."
     },
     {
       titulo: "Das entradas à saída",
-      texto: "Do cortejo de entrada até a música final de saída dos noivos.",
-      icone: "portas"
+      texto: "Do cortejo de entrada até a música final de saída dos noivos."
     },
     {
       titulo: "Repertório do casal",
-      texto: "Vocês escolhem as músicas, com a nossa orientação em cada momento.",
-      icone: "repertorio"
+      texto: "Vocês escolhem as músicas, com a nossa orientação em cada momento."
     },
     {
       titulo: "Músicos parceiros",
-      texto: "A formação que vocês escolherem, com músicos profissionais da região.",
-      icone: "pessoa"
+      texto: "A formação que vocês escolherem, com músicos profissionais da região."
     }
   ],
 
   /* -------------------------------------------------------------------------
-     6.1) ÍCONES (instrumentos, alianças, portas e o selo do Encante Completo)
+     6.1) ÍCONES DE RESERVA (usados quando a formação não tem foto)
      Arquivos PNG de fundo transparente, na pasta imagens/icones/.
      O nome da esquerda é o apelido usado em "icone" nas partes de baixo.
      Se você apagar um nome daqui, a página volta a usar o desenho interno.
@@ -170,12 +166,16 @@ const CONFIG = {
       nome: "Essencial",
       formacao: "Duas vozes e violão",
       descricao: "As vozes de Davi e Maria Clara em primeiro plano, com o acompanhamento do violão.",
+      foto: "imagens/site/violao.webp",
+      fotoAlt: "Davi tocando violão na cerimônia",
       icone: "violao"
     },
     {
       nome: "Harmonia",
       formacao: "Duas vozes, violão e teclado",
       descricao: "O teclado se junta ao violão e dá mais corpo aos arranjos, das entradas à saída.",
+      foto: "imagens/site/teclado.webp",
+      fotoAlt: "Mãos do músico sobre as teclas durante a apresentação",
       icone: "teclado"
     }
   ],
@@ -189,18 +189,24 @@ const CONFIG = {
       nome: "Metais",
       formacao: "Dois trompetes, com ou sem saxofone",
       descricao: "Os trompetes anunciam a entrada da noiva. O saxofone pode se juntar a eles.",
+      foto: "imagens/site/trompete.webp",
+      fotoAlt: "Trompetista do Grupo Encante tocando na igreja",
       icone: "trompete"
     },
     {
       nome: "Violino",
       formacao: "Violino à frente do altar",
       descricao: "Mais delicado e emocionante. Também brilha nas músicas instrumentais da cerimônia.",
+      foto: "imagens/site/violino.webp",
+      fotoAlt: "Imagem ilustrativa de um violino sobre o banco da igreja",
       icone: "violino"
     },
     {
       nome: "Metais e violino",
       formacao: "Trompetes, saxofone e violino",
       descricao: "A força dos metais com a delicadeza do violino, no mesmo momento.",
+      foto: "imagens/site/metais-violino.webp",
+      fotoAlt: "Imagem ilustrativa de um trompete e um violino",
       icone: "metaisEviolino"
     }
   ],
@@ -215,6 +221,8 @@ const CONFIG = {
     nome: "Encante Completo",
     formacao: "Duas vozes, violão, teclado, dois trompetes, saxofone e violino",
     descricao: "As vozes e o violão se unem ao teclado, aos metais e ao violino em arranjos para toda a cerimônia.",
+    foto: "imagens/site/encante-cerimonia.webp",
+    fotoAlt: "Vozes, violão e teclado do Grupo Encante em uma cerimônia",
     icone: "selo",
     selo: ""
   },

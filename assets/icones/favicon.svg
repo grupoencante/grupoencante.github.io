@@ -1,5 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Grupo Encante">
-  <rect width="64" height="64" rx="8" fill="#1E2A44"/>
-  <rect x="4" y="4" width="56" height="56" rx="5" fill="none" stroke="#B8955A" stroke-width="1.5"/>
-  <text x="32" y="44" text-anchor="middle" font-family="Bodoni Moda, Didot, Georgia, serif" font-size="36" fill="#B8955A">E</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="#e6c38c">
+  <title>Grupo Encante</title>
+  <path d="M39 38C11 39 22 15 47 8C70 2 73 17 54 27C45 32 41 25 51 20C46 26 49 28 56 23C71 12 64 3 46 11C29 19 22 37 40 36C58 27 59 42 39 39C28 42 16 51 15 61C13 76 43 71 63 50L64 51C45 76 4 82 7 61C8 50 25 41 39 38ZM43 37C52 38 55 32 43 37Z" fill-rule="evenodd"/>
+  <path d="M24 72C27 59 45 43 68 42C52 45 35 56 24 72Z"/>
+  <path d="M67 23Q68 31 60 32Q67 33 67 41Q68 33 75 32Q68 31 67 23Z"/>
 </svg>

@@ -291,7 +291,6 @@
       .map(function (item) {
         return (
           '<li class="incluso">' +
-            '<div class="incluso__icone" aria-hidden="true">' + icone(item.icone) + "</div>" +
             '<h4 class="incluso__titulo">' + texto(item.titulo) + "</h4>" +
             (item.provisorio ? marcaProvisoria("A confirmar") : "") +
             "<p>" + texto(item.texto) + "</p>" +
@@ -304,16 +303,19 @@
   /* ---------------------------------------------------------------------
      Formações (bases, destaques e o Encante Completo)
      --------------------------------------------------------------------- */
-  // Um cartão de base (etapa 1) ou de destaque (etapa 2).
+  function fotoFormacao(item) {
+    if (!item.foto) {
+      return '<div class="plano__figura" aria-hidden="true">' + icone(item.icone) + "</div>";
+    }
+    return '<img class="plano__foto" loading="lazy" decoding="async" src="' +
+      texto(item.foto) + '" alt="' + texto(item.fotoAlt || "") + '">';
+  }
+
   // "tipo" decide qual mensagem do WhatsApp o botão usa.
   function cartaoFormacao(item, tipo) {
-    const figura = item.foto
-      ? '<div class="plano__figura" style="background-image:url(&quot;' + texto(item.foto) + '&quot;)" role="img" aria-label="Foto do instrumento da formação ' + texto(item.nome) + '"></div>'
-      : '<div class="plano__figura" aria-hidden="true">' + icone(item.icone) + "</div>";
-
     return (
       '<article class="plano">' +
-        figura +
+        fotoFormacao(item) +
         '<div class="plano__corpo">' +
           '<h4 class="plano__nome">' + texto(item.nome) + "</h4>" +
           '<p class="plano__formacao">' + texto(item.formacao) + "</p>" +
@@ -345,19 +347,17 @@
 
     const caixaCompleto = document.getElementById("plano-destaque");
     if (completo) {
-      const figura = completo.foto
-        ? '<div class="plano-destaque__icone" style="background-image:url(&quot;' + texto(completo.foto) + '&quot;);background-size:cover;border-radius:50%" role="img" aria-label="Foto da formação Encante Completo"></div>'
-        : '<div class="plano-destaque__icone" aria-hidden="true">' + icone(completo.icone) + "</div>";
-
       caixaCompleto.innerHTML =
         '<article class="plano-destaque">' +
-          (completo.selo ? '<p class="plano-destaque__selo">' + texto(completo.selo) + "</p>" : "") +
-          figura +
-          (completo.seloProvisorio ? marcaProvisoria("Texto do selo a confirmar") : "") +
-          '<h3 class="plano-destaque__nome">' + texto(completo.nome) + "</h3>" +
-          '<p class="plano-destaque__formacao">' + texto(completo.formacao) + "</p>" +
-          '<p class="plano-destaque__descricao">' + texto(completo.descricao) + "</p>" +
-          '<a class="botao botao--principal" href="#" data-zap-tipo="completo" data-zap-nome="' + texto(completo.nome) + '">Consultar valores</a>' +
+          fotoFormacao(completo) +
+          '<div class="plano-destaque__corpo">' +
+            (completo.selo ? '<p class="plano-destaque__selo">' + texto(completo.selo) + "</p>" : "") +
+            (completo.seloProvisorio ? marcaProvisoria("Texto do selo a confirmar") : "") +
+            '<h3 class="plano-destaque__nome">' + texto(completo.nome) + "</h3>" +
+            '<p class="plano-destaque__formacao">' + texto(completo.formacao) + "</p>" +
+            '<p class="plano-destaque__descricao">' + texto(completo.descricao) + "</p>" +
+            '<a class="botao botao--principal" href="#" data-zap-tipo="completo" data-zap-nome="' + texto(completo.nome) + '">Consultar valores</a>' +
+          "</div>" +
         "</article>";
     } else {
       caixaCompleto.innerHTML = "";
