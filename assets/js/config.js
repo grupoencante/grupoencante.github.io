@@ -43,50 +43,61 @@ const CONFIG = {
      Enquanto for true, a página mostra etiquetas nos trechos que ainda são
      provisórios. Quando estiver tudo pronto, troque para false.
      ------------------------------------------------------------------------- */
-  mostrarMarcasProvisorias: true,
+  mostrarMarcasProvisorias: false,
 
   /* -------------------------------------------------------------------------
      4) TOPO DA PÁGINA
      Foto deitada para o computador e foto em pé para o celular.
      Deixe "" (vazio) para usar o fundo provisório com a paleta.
      ------------------------------------------------------------------------- */
-  fotoTopo: "imagens/site/topo.jpg",
-  fotoTopoCelular: "imagens/site/topo-celular.jpg",
-  fotoTopoAlt: "Davi tocando violão e Maria Clara cantando em um casamento",
+  fotoTopo: "imagens/site/encante-ao-vivo.webp",
+  fotoTopoCelular: "imagens/site/encante-ao-vivo-mobile.webp",
+  fotoTopoAlt: "Grupo Encante ao vivo com vozes, teclado e violão",
+  outrasFotosTopo: [
+    {
+      arquivo: "imagens/site/topo.jpg",
+      celular: "imagens/site/topo-celular.jpg",
+      alt: "Davi e Maria Clara cantando em uma cerimônia"
+    },
+    {
+      arquivo: "imagens/site/momento-03.jpg",
+      alt: "A dança dos noivos ao som do Grupo Encante"
+    }
+  ],
 
-  /* -------------------------------------------------------------------------
-     5) VÍDEOS
-     De 2 a 3 vídeos verticais, comprimidos em MP4 (abaixo de 10 MB cada).
-     - arquivo: caminho do MP4 dentro da pasta imagens/
-     - capa:    imagem que aparece antes de tocar (pasta imagens/). Pode ficar ""
-     - titulo:  frase curta que aparece embaixo do vídeo
-     Os vídeos NÃO tocam sozinhos e tocam COM SOM quando a pessoa aperta play.
-     ------------------------------------------------------------------------- */
+  /* 5) VÍDEOS
+     Use link para um Reel ou arquivo para um MP4 local. Se os dois
+     estiverem preenchidos, o MP4 toca na página. */
   videos: [
     {
-      arquivo: "",                 // ex.: "imagens/entrada-da-noiva.mp4"
-      capa: "",                    // ex.: "imagens/capa-entrada.jpg"
-      titulo: "Entrada da noiva com metais",
-      provisorio: true             // troque para false quando colocar o vídeo real
+      titulo: "Como és lindo",
+      momento: "Cerimônia",
+      capa: "imagens/site/reel-igreja.jpg",
+      link: "https://www.instagram.com/grupo_encante/reel/Ddg_tcOMDcC/"
     },
     {
-      arquivo: "",
-      capa: "",
-      titulo: "Entrada da noiva com violino",
-      provisorio: true
+      titulo: "Cheiros de rosas",
+      momento: "Com saxofone",
+      capa: "imagens/site/reel-sax.jpg",
+      link: "https://www.instagram.com/grupo_encante/reel/Df4zCL2MHP9/"
     },
     {
-      arquivo: "",
-      capa: "",
-      titulo: "Saída dos noivos",
-      provisorio: true
+      titulo: "A dança dos noivos",
+      momento: "Recepção",
+      capa: "imagens/site/reel-danca.jpg",
+      link: "https://www.instagram.com/grupo_encante/reel/DgVcTtVscBP/"
+    },
+    {
+      titulo: "Um convidado especial",
+      momento: "Participação musical",
+      capa: "imagens/site/reel-convidado.jpg",
+      link: "https://www.instagram.com/grupo_encante/reel/DgDI45ks-OI/"
     }
   ],
 
   /* -------------------------------------------------------------------------
      5.1) MOMENTOS (faixa de fotos que rola para o lado, abaixo dos vídeos)
-     Todas as fotos aparecem com a mesma altura; a largura acompanha o
-     formato de cada uma, então dá para misturar fotos em pé e deitadas.
+     As miniaturas têm tamanho uniforme. Toque para ver a foto inteira.
      - arquivo: caminho da foto
      - alt:     descrição para quem não enxerga a imagem
      - legenda: opcional, frase curta que aparece sobre a foto
@@ -111,8 +122,8 @@ const CONFIG = {
      ------------------------------------------------------------------------- */
   inclusos: [
     {
-      titulo: "A cerimônia inteira",
-      texto: "Celebração ou missa, com toda a musicalização do começo ao fim.",
+      titulo: "Celebração ou missa",
+      texto: "Na missa, também preparamos os cantos da liturgia.",
       icone: "aliancas"
     },
     {
@@ -126,7 +137,7 @@ const CONFIG = {
       icone: "repertorio"
     },
     {
-      titulo: "Músicos parceiros profissionais",
+      titulo: "Músicos parceiros",
       texto: "A formação que vocês escolherem, com músicos profissionais da região.",
       icone: "pessoa"
     }
@@ -158,13 +169,13 @@ const CONFIG = {
     {
       nome: "Essencial",
       formacao: "Duas vozes e violão",
-      descricao: "A base do Encante: as duas vozes e o violão conduzindo toda a cerimônia.",
+      descricao: "As vozes de Davi e Maria Clara em primeiro plano, com o acompanhamento do violão.",
       icone: "violao"
     },
     {
       nome: "Harmonia",
       formacao: "Duas vozes, violão e teclado",
-      descricao: "O teclado dá corpo e preenchimento a todas as músicas da cerimônia.",
+      descricao: "O teclado se junta ao violão e dá mais corpo aos arranjos, das entradas à saída.",
       icone: "teclado"
     }
   ],
@@ -177,7 +188,7 @@ const CONFIG = {
     {
       nome: "Metais",
       formacao: "Dois trompetes, com ou sem saxofone",
-      descricao: "Presença imponente e marcante para receber a noiva.",
+      descricao: "Os trompetes anunciam a entrada da noiva. O saxofone pode se juntar a eles.",
       icone: "trompete"
     },
     {
@@ -195,7 +206,7 @@ const CONFIG = {
   ],
 
   /* Frase que aparece logo abaixo dos três destaques. */
-  notaDestaques: "Vocês podem escolher metais, violino ou os dois. Nossos arranjos são pensados para que todos os instrumentos conversem entre si, seja qual for a combinação.",
+  notaDestaques: "Para combinar os instrumentos de outro jeito, contem sua ideia no pedido de orçamento.",
 
   /* -------------------------------------------------------------------------
      9) ENCANTE COMPLETO (a formação em evidência)
@@ -203,11 +214,9 @@ const CONFIG = {
   completo: {
     nome: "Encante Completo",
     formacao: "Duas vozes, violão, teclado, dois trompetes, saxofone e violino",
-    descricao: "A formação mais grandiosa do Encante: todos os instrumentos juntos, da primeira entrada à música final.",
+    descricao: "As vozes e o violão se unem ao teclado, aos metais e ao violino em arranjos para toda a cerimônia.",
     icone: "selo",
-    // [CONFIRMAR] Texto do selo. Deixe "" para não mostrar a pastilha dourada.
-    selo: "Mais escolhido",
-    seloProvisorio: true
+    selo: ""
   },
 
   /* -------------------------------------------------------------------------
@@ -215,8 +224,8 @@ const CONFIG = {
      Use **asteriscos duplos** em volta de uma palavra para deixá-la em negrito.
      ------------------------------------------------------------------------- */
   quemSomos: {
-    texto: "Somos **Davi e Maria Clara**, um casal que canta junto há anos. Hoje levamos essa música para o dia mais importante da vida de outros casais, e cada cerimônia é preparada com o mesmo cuidado que teríamos com a nossa.",
-    textoMusicos: "Ao nosso lado, músicos parceiros profissionais de teclado, metais e violino, escolhidos a dedo para cada cerimônia.",
+    texto: "Somos **Davi e Maria Clara**, um casal que canta junto há anos. Levamos nossas duas vozes e o violão para casamentos em Parelhas e região.",
+    textoMusicos: "Tem uma música que lembra o primeiro encontro de vocês? A gente ajuda a escolher onde ela entra e a pensar no arranjo. Conforme a formação, músicos parceiros se juntam a nós no teclado, nos metais e no violino.",
     davi: {
       nome: "Davi",
       funcao: "Voz e violão",
@@ -259,8 +268,8 @@ const CONFIG = {
     },
     {
       pergunta: "Com quanta antecedência preciso reservar?",
-      resposta: "[CONFIRMAR] Quanto antes, melhor: as datas mais procuradas costumam ser reservadas com meses de antecedência.",
-      provisorio: true
+      resposta: "Assim que definirem a data, enviem o dia e a cidade pelo WhatsApp. A gente consulta a agenda e conversa com vocês sobre a formação que imaginam.",
+      provisorio: false
     },
     {
       pergunta: "Nós escolhemos as músicas?",

@@ -22,7 +22,7 @@
     repertorio: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 34V10l20-4v24"/><circle cx="14" cy="34" r="4.2"/><circle cx="34" cy="30" r="4.2"/><path d="M18 17l20-4"/></svg>',
     som: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="5" width="24" height="38" rx="3"/><circle cx="24" cy="30" r="7"/><circle cx="24" cy="14" r="3.2"/></svg>',
     pessoa: '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="17" r="8"/><path d="M8 42c0-8.8 7.2-16 16-16s16 7.2 16 16"/></svg>',
-    play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>'
+
   };
 
   /* ---------------------------------------------------------------------
@@ -86,121 +86,122 @@
     return '<span class="provisorio">' + texto(rotulo || "Provisório") + "</span>";
   }
 
-  /* ---------------------------------------------------------------------
-     Topo: foto de fundo e entrada suave
-     --------------------------------------------------------------------- */
   function montarTopo() {
-    const fundo = document.getElementById("topo-fundo");
-    if (CONFIG.fotoTopo) {
-      // O estilo escolhe sozinho entre a foto larga e a foto em pé (celular).
-      // O endereço precisa ser completo: dentro do CSS, um caminho relativo
-      // seria procurado a partir da pasta do arquivo de estilo.
-      const enderecoCompleto = function (caminho) {
-        return 'url("' + new URL(caminho, document.baseURI).href + '")';
-      };
-      fundo.style.setProperty("--foto-topo", enderecoCompleto(CONFIG.fotoTopo));
-      if (CONFIG.fotoTopoCelular) {
-        fundo.style.setProperty("--foto-topo-celular", enderecoCompleto(CONFIG.fotoTopoCelular));
+    const menu = document.getElementById("menu");
+    const botao = document.getElementById("menu-botao");
+    function abrirMenu(aberto) {
+      botao.setAttribute("aria-expanded", String(aberto));
+      menu.classList.toggle("aberto", aberto);
+    }
+    botao.addEventListener("click", function () {
+      abrirMenu(!menu.classList.contains("aberto"));
+    });
+    document.addEventListener("click", function (evento) {
+      if (!botao.contains(evento.target)) abrirMenu(false);
+    });
+    document.addEventListener("keydown", function (evento) {
+      if (evento.key === "Escape" && menu.classList.contains("aberto")) {
+        abrirMenu(false);
+        botao.focus();
       }
-      fundo.classList.add("topo__fundo--foto");
-      fundo.setAttribute("role", "img");
-      fundo.setAttribute("aria-label", CONFIG.fotoTopoAlt || "");
-      fundo.removeAttribute("aria-hidden");
-    } else {
-      fundo.classList.add("topo__fundo--provisorio");
-    }
+    });
 
-    const querMenosMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!querMenosMovimento) {
-      const partes = document.querySelectorAll(
-        ".topo__marca, .topo .ornamento, .topo__titulo, .topo__subtitulo, .topo__botoes"
-      );
-      partes.forEach(function (parte, indice) {
-        parte.classList.add("anima-entrada");
-        if (indice > 0) parte.classList.add("anima-entrada--" + Math.min(indice + 1, 4));
+    const flutuante = document.querySelector(".flutuante");
+    const visiveis = new Set();
+    const observador = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (entrada) {
+        if (entrada.isIntersecting) visiveis.add(entrada.target);
+        else visiveis.delete(entrada.target);
       });
+      flutuante.hidden = visiveis.size > 0;
+    });
+    document.querySelectorAll("#topo, #monte, footer").forEach(function (bloco) {
+      observador.observe(bloco);
+    });
+
+    const fotos = [
+      { arquivo: CONFIG.fotoTopo, celular: CONFIG.fotoTopoCelular, alt: CONFIG.fotoTopoAlt },
+      ...(CONFIG.outrasFotosTopo || [])
+    ].filter(function (foto) { return foto.arquivo; });
+    if (!fotos.length) return;
+
+    const fundo = document.getElementById("topo-fundo");
+    const controle = document.getElementById("controle-capa");
+    const numero = document.getElementById("foto-atual");
+    const progresso = controle.querySelector(".trilho span");
+    let atual = 0;
+    controle.hidden = fotos.length < 2;
+    document.getElementById("total-fotos").textContent = String(fotos.length).padStart(2, "0");
+
+    function mostrarFoto(indice) {
+      atual = (indice + fotos.length) % fotos.length;
+      const foto = fotos[atual];
+      const imagem = new Image();
+      imagem.alt = foto.alt || "";
+      imagem.fetchPriority = "high";
+      const quadro = document.createElement("picture");
+      if (foto.celular) {
+        const source = document.createElement("source");
+        source.media = "(max-width: 700px)";
+        source.srcset = foto.celular;
+        quadro.appendChild(source);
+      }
+      quadro.appendChild(imagem);
+      imagem.onload = function () {
+        if (fotos[atual] !== foto) return;
+        fundo.replaceChildren(quadro);
+        numero.textContent = String(atual + 1).padStart(2, "0");
+        progresso.style.width = 100 * (atual + 1) / fotos.length + "%";
+      };
+      imagem.src = foto.arquivo;
     }
+    document.getElementById("capa-esquerda").addEventListener("click", function () { mostrarFoto(atual - 1); });
+    document.getElementById("capa-direita").addEventListener("click", function () { mostrarFoto(atual + 1); });
+    mostrarFoto(0);
   }
 
-  /* ---------------------------------------------------------------------
-     Vídeos
-     --------------------------------------------------------------------- */
   function montarVideos() {
     const lista = document.getElementById("lista-videos");
-    const videos = (CONFIG.videos || []).slice(0, 3);
-    lista.innerHTML = "";
-
-    const dica = document.getElementById("dica-videos");
-    if (dica) dica.hidden = videos.length < 2;
-
-    videos.forEach(function (item, indice) {
-      const figura = document.createElement("figure");
-      figura.className = "video";
-
-      const legenda = item.titulo ? texto(item.titulo) : "Vídeo " + (indice + 1);
-
-      if (!item.arquivo) {
-        // Espaço reservado enquanto o vídeo real não está no site.
-        figura.innerHTML =
-          '<div class="video__moldura">' +
-            '<div class="video__vazio">' +
-              (CONFIG.mostrarMarcasProvisorias ? '<span class="provisorio">Falta o vídeo</span>' : "") +
-              "<span>" + legenda + "</span>" +
-              "<span>Vídeo vertical, MP4, até 10 MB</span>" +
-            "</div>" +
-          "</div>" +
-          '<figcaption class="video__legenda">' + legenda + "</figcaption>";
-        lista.appendChild(figura);
-        return;
-      }
-
-      const moldura = document.createElement("div");
-      moldura.className = "video__moldura";
-
-      const video = document.createElement("video");
-      video.setAttribute("playsinline", "");
-      video.setAttribute("controls", "");
-      video.setAttribute("preload", "none");
-      video.src = item.arquivo;
-      if (item.capa) video.poster = item.capa;
-      video.hidden = true;
-
-      const capa = document.createElement("button");
-      capa.type = "button";
-      capa.className = "video__capa";
-      capa.setAttribute("aria-label", "Tocar o vídeo: " + legenda + " (com som)");
-      if (item.capa) capa.style.backgroundImage = 'url("' + item.capa + '")';
+    const videos = (CONFIG.videos || []).filter(function (item) { return item.arquivo || item.link; });
+    document.getElementById("videos").hidden = videos.length === 0;
+    videos.forEach(function (item) {
+      const capa = document.createElement(item.arquivo ? "button" : "a");
+      capa.className = "video";
+      const titulo = item.titulo || "Grupo Encante ao vivo";
       capa.innerHTML =
-        '<span class="video__play">' + ICONES.play + "</span>" +
-        '<span class="video__aviso-som">Toque para ouvir</span>';
-
-      // O vídeo só carrega e toca quando a pessoa aperta o play — e toca com som.
-      capa.addEventListener("click", function () {
-        capa.remove();
-        video.hidden = false;
-        video.muted = false;
-        video.volume = 1;
-        video.play().catch(function () {
-          /* Se o aparelho bloquear, os controles do vídeo continuam disponíveis. */
+        (item.capa ? '<img src="' + texto(item.capa) + '" alt="" loading="lazy">' : "") +
+        '<span class="tocar" aria-hidden="true"><svg class="simbolo"><use href="#play"></use></svg></span>' +
+        '<span class="faixa">' + (item.momento ? "<small>" + texto(item.momento) + "</small>" : "") +
+        texto(titulo) + "</span>";
+      if (item.arquivo) {
+        capa.type = "button";
+        capa.setAttribute("aria-label", "Reproduzir " + titulo);
+        capa.addEventListener("click", function () {
+          const player = document.createElement("video");
+          player.className = "video";
+          player.controls = true;
+          player.playsInline = true;
+          player.src = item.arquivo;
+          player.setAttribute("aria-label", titulo);
+          player.addEventListener("play", function () {
+            lista.querySelectorAll("video").forEach(function (outro) {
+              if (outro !== player) outro.pause();
+            });
+          });
+          capa.replaceWith(player);
+          player.focus();
+          player.play().catch(function () { /* Controles nativos disponíveis. */ });
         });
-      });
-
-      moldura.appendChild(video);
-      moldura.appendChild(capa);
-      figura.appendChild(moldura);
-
-      const rodape = document.createElement("figcaption");
-      rodape.className = "video__legenda";
-      rodape.innerHTML = legenda + (item.provisorio ? " " + marcaProvisoria("Provisório") : "");
-      figura.appendChild(rodape);
-
-      lista.appendChild(figura);
+      } else {
+        capa.href = item.link;
+        capa.target = "_blank";
+        capa.rel = "noopener";
+        capa.setAttribute("aria-label", "Assistir no Instagram — " + titulo);
+      }
+      lista.appendChild(capa);
     });
   }
 
-  /* ---------------------------------------------------------------------
-     Faixa de fotos (some quando não há nenhuma no config)
-     --------------------------------------------------------------------- */
   function montarGaleria() {
     const bloco = document.getElementById("bloco-momentos");
     const caixa = document.getElementById("lista-galeria");
@@ -212,77 +213,54 @@
     }
     bloco.hidden = false;
 
-    const dica = document.getElementById("dica-momentos");
-    if (dica) dica.hidden = fotos.length < 2;
+    const dialogo = document.getElementById("ampliacao");
+    const imagem = new Image();
+    const contador = dialogo.querySelector("[aria-live]");
+    let atual = 0;
+    function exibir(indice) {
+      atual = (indice + fotos.length) % fotos.length;
+      const foto = fotos[atual];
+      imagem.src = foto.arquivo;
+      imagem.alt = foto.alt || "";
+      contador.textContent = (atual + 1) + " de " + fotos.length;
+    }
 
-    caixa.innerHTML = fotos
-      .map(function (foto) {
-        return (
-          '<figure class="momento">' +
-            '<img src="' + texto(foto.arquivo) + '" alt="' + texto(foto.alt || "") + '" loading="lazy" decoding="async">' +
-            (foto.legenda
-              ? '<figcaption class="momento__legenda">' +
-                  '<span class="momento__losango" aria-hidden="true"></span>' +
-                  texto(foto.legenda) +
-                "</figcaption>"
-              : "") +
-          "</figure>"
-        );
-      })
-      .join("");
+    fotos.forEach(function (foto, indice) {
+      const botao = document.createElement("button");
+      botao.type = "button";
+      botao.className = "momento";
+      botao.setAttribute("aria-label", "Ampliar foto " + (indice + 1) + " — " + (foto.alt || "Casamento"));
+      botao.innerHTML =
+        '<img src="' + texto(foto.arquivo) + '" alt="" loading="lazy" decoding="async">' +
+        (foto.legenda ? '<span class="momento__legenda">' + texto(foto.legenda) + "</span>" : "");
+      botao.addEventListener("click", function () {
+        exibir(indice);
+        dialogo.querySelector(".setas").before(imagem);
+        dialogo.showModal();
+      });
+      caixa.appendChild(botao);
+    });
+    document.getElementById("fechar-foto").addEventListener("click", function () { dialogo.close(); });
+    document.getElementById("anterior").addEventListener("click", function () { exibir(atual - 1); });
+    document.getElementById("proxima").addEventListener("click", function () { exibir(atual + 1); });
+    dialogo.addEventListener("keydown", function (evento) {
+      if (evento.key === "ArrowLeft") exibir(atual - 1);
+      if (evento.key === "ArrowRight") exibir(atual + 1);
+    });
+    dialogo.addEventListener("click", function (evento) {
+      if (evento.target === dialogo) dialogo.close();
+    });
 
     ligarSetas(caixa);
   }
 
-  /* Setas de rolagem da faixa de fotos (aparecem só no computador). */
   function ligarSetas(caixa) {
     const esquerda = document.getElementById("seta-esquerda");
     const direita = document.getElementById("seta-direita");
-    if (!esquerda || !direita) return;
-
-    const querMenosMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    // Cada clique anda até a próxima foto que está fora da tela, em vez de
-    // uma distância fixa: assim a rolagem sempre para alinhada numa foto.
-    function posicoes() {
-      const inicio = caixa.getBoundingClientRect().left + caixa.scrollLeft;
-      const recuo = parseFloat(window.getComputedStyle(caixa).paddingLeft) || 0;
-      return Array.prototype.map.call(caixa.children, function (item) {
-        return Math.max(0, Math.round(item.getBoundingClientRect().left - inicio - recuo));
-      });
-    }
 
     function rolar(sentido) {
-      const pontos = posicoes();
-      const atual = caixa.scrollLeft;
-      const fim = caixa.scrollWidth - caixa.clientWidth;
-      let alvo;
-
-      if (sentido > 0) {
-        // Anda quase uma tela, parando na última foto que ainda cabe.
-        const cabem = pontos.filter(function (p) {
-          return p > atual + 8 && p <= atual + caixa.clientWidth - 40;
-        });
-        const proximas = pontos.filter(function (p) { return p > atual + 8; });
-        alvo = cabem.length ? cabem[cabem.length - 1] : (proximas.length ? proximas[0] : fim);
-      } else {
-        const cabem = pontos.filter(function (p) {
-          return p < atual - 8 && p >= atual - caixa.clientWidth + 40;
-        });
-        const anteriores = pontos.filter(function (p) { return p < atual - 8; });
-        alvo = cabem.length ? cabem[0] : (anteriores.length ? anteriores[anteriores.length - 1] : 0);
-      }
-
-      const destino = Math.max(0, Math.min(alvo, fim));
-      caixa.scrollTo({
-        left: destino,
-        behavior: querMenosMovimento ? "auto" : "smooth"
-      });
-
-      // Se o navegador não animar a rolagem, garante o movimento mesmo assim.
-      window.setTimeout(function () {
-        if (Math.abs(caixa.scrollLeft - destino) > 12) caixa.scrollLeft = destino;
-      }, 420);
+      const passo = caixa.children[0].offsetWidth + parseFloat(getComputedStyle(caixa).gap);
+      caixa.scrollBy({ left: sentido * passo });
     }
 
     esquerda.addEventListener("click", function () { rolar(-1); });
@@ -302,10 +280,6 @@
     caixa.addEventListener("scroll", atualizar, { passive: true });
     window.addEventListener("resize", atualizar);
     atualizar();
-    // As fotos carregam aos poucos; reavalia quando cada uma chega.
-    caixa.querySelectorAll("img").forEach(function (img) {
-      img.addEventListener("load", atualizar);
-    });
   }
 
   /* ---------------------------------------------------------------------
@@ -318,7 +292,7 @@
         return (
           '<li class="incluso">' +
             '<div class="incluso__icone" aria-hidden="true">' + icone(item.icone) + "</div>" +
-            '<h3 class="incluso__titulo">' + texto(item.titulo) + "</h3>" +
+            '<h4 class="incluso__titulo">' + texto(item.titulo) + "</h4>" +
             (item.provisorio ? marcaProvisoria("A confirmar") : "") +
             "<p>" + texto(item.texto) + "</p>" +
           "</li>"
@@ -393,6 +367,7 @@
     document.querySelectorAll("[data-zap-tipo]").forEach(function (botao) {
       const tipo = botao.getAttribute("data-zap-tipo");
       const nome = botao.getAttribute("data-zap-nome");
+      botao.setAttribute("aria-label", "Consultar valores — " + nome);
       const modelo = (CONFIG.mensagens && CONFIG.mensagens[tipo]) || CONFIG.mensagens.geral;
       aplicarWhatsApp(botao, modelo.replace("[NOME]", nome));
     });
@@ -428,6 +403,17 @@
   function montarFormulario() {
     const formulario = document.getElementById("formulario-plano");
     const caixas = formulario.querySelectorAll('input[name="instrumento"]');
+    const tipo = document.getElementById("tipo-cerimonia");
+    function atualizarTipo() {
+      tipo.hidden = formulario.evento.value === "recepção";
+      tipo.disabled = tipo.hidden;
+    }
+    formulario.addEventListener("change", atualizarTipo);
+    atualizarTipo();
+
+    const hoje = new Date();
+    hoje.setMinutes(hoje.getMinutes() - hoje.getTimezoneOffset());
+    formulario.data.min = hoje.toISOString().slice(0, 10);
 
     formulario.addEventListener("submit", function (evento) {
       evento.preventDefault();
@@ -442,19 +428,20 @@
         if (caixa.checked) instrumentos.push(caixa.value);
       });
 
-      let mensagem = "Olá!";
-      if (nome) mensagem += " Meu nome é " + nome + ".";
-      mensagem += " Vim pela página do Grupo Encante e montei meu plano.";
-
-      const detalhes = [];
-      if (data) detalhes.push("dia " + data);
-      if (local) detalhes.push(preposicao(local) + " " + local);
-      if (cerimonia) detalhes.push(cerimonia);
-      if (detalhes.length) mensagem += " Casamento " + detalhes.join(", ") + ".";
-
-      if (instrumentos.length) mensagem += " Quero: " + listaEmPortugues(instrumentos) + ".";
-
-      mensagem += " Gostaria de consultar valores.";
+      let mensagem = nome ? "Olá! Meu nome é " + nome + "." : "Olá!";
+      const ocasiao = formulario.evento.value;
+      let servico = "a recepção";
+      if (ocasiao !== "recepção") {
+        servico = "a " + (cerimonia || "cerimônia");
+        if (ocasiao === "ambas") servico += " e a recepção";
+      }
+      mensagem += " Gostaria de consultar valores e disponibilidade para " + servico + " do meu casamento";
+      if (data) mensagem += " no dia " + data;
+      if (local) mensagem += " " + preposicao(local) + " " + local;
+      mensagem += ".";
+      mensagem += instrumentos.length
+        ? " Tenho interesse em " + listaEmPortugues(instrumentos) + "."
+        : " Podem me ajudar a escolher a formação?";
 
       if (!numeroDefinido) {
         window.alert(

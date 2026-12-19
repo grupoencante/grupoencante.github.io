@@ -46,14 +46,14 @@ foto tenha no máximo uns 1600 pixels de largura e uns 300 KB.
 
 ## 4. Como colocar os vídeos
 
-1. Os vídeos precisam ser verticais, curtos (30 a 60 segundos) e leves
-   (até uns 10 MB cada).
-2. Salve o arquivo `.mp4` dentro da pasta `imagens/`.
-3. No `assets/js/config.js`, na parte `videos`, escreva o caminho em
-   `arquivo` (exemplo: `"imagens/entrada-da-noiva.mp4"`) e mude
-   `provisorio: true` para `provisorio: false`.
-4. Se quiser uma imagem de capa (a foto que aparece antes de tocar), salve
-   também em `imagens/` e escreva o caminho em `capa`.
+Os quatro cartões de **O Encante ao vivo** abrem os Reels do grupo no Instagram.
+Em `assets/js/config.js`, cada item de `videos` pode ter um `titulo`, um
+`momento`, uma `capa` local e um `link` para a publicação.
+
+Para tocar um vídeo diretamente na página, salve o MP4 em `imagens/` e
+acrescente `arquivo: "imagens/entrada-da-noiva.mp4",` ao item correspondente.
+O campo `arquivo` tem prioridade sobre `link`. Prefira vídeos verticais curtos e
+leves. O vídeo só começa quando a pessoa toca na capa.
 
 Para comprimir um vídeo grande, instale o programa **HandBrake** (gratuito) ou,
 se preferir linha de comando com o ffmpeg instalado, use:
@@ -65,18 +65,12 @@ ffmpeg -i entrada-original.mp4 -vcodec libx264 -crf 28 -preset slow -vf "scale=-
 Se ainda ficar acima de 10 MB, troque `-crf 28` por `-crf 30` (fica um pouco
 menor a qualidade e bem menor o arquivo).
 
-## 5. O bloco "Momentos"
+## 5. Galeria de casais
 
-Logo abaixo dos vídeos há um bloco com fotos de casais, cada uma num cartão
-com uma frase embaixo. Ele fica na parte `galeria` do `assets/js/config.js`.
-Cada foto tem três informações:
-
-- `arquivo`: o caminho da foto (ex.: `"imagens/momento-4.jpg"`)
-- `legenda`: a frase que aparece embaixo da foto
-- `alt`: descrição para quem não enxerga a imagem
-
-Use **fotos deitadas** (mais largas que altas) para todas ficarem iguais. Para
-o bloco sumir da página, deixe `galeria: []`.
+A seção **Nossos casais** usa a lista `galeria` de `assets/js/config.js`.
+Cada foto tem um `arquivo`, uma descrição `alt` e, se quiser, uma `legenda`.
+As miniaturas têm o mesmo formato. Ao tocar, a foto abre inteira. Para ocultar
+a seção, deixe `galeria: []`.
 
 **Só publique foto de casal depois que o casal autorizar** — é a mesma regra
 dos depoimentos.
@@ -103,23 +97,18 @@ vezes continuam mostrando a versão antiga. Por isso o `index.html` tem um
 número de versão nos endereços dos arquivos, assim:
 
 ```
-<link rel="stylesheet" href="assets/css/style.css?v=2">
-<script src="assets/js/config.js?v=2"></script>
-<script src="assets/js/app.js?v=2"></script>
+<link rel="stylesheet" href="assets/css/style.css?v=4">
+<script defer src="assets/js/config.js?v=4"></script>
+<script defer src="assets/js/app.js?v=4"></script>
 ```
 
-Se você mudar algo e o site publicado continuar igual, abra o `index.html`,
-troque os três `?v=2` por `?v=3` (e da próxima vez `?v=4`, e assim por
-diante) e envie o arquivo de novo. Isso obriga o navegador a pegar a versão
-nova.
+Quando precisar atualizar o cache, aumente os três números de versão
+juntos, por exemplo de `?v=4` para `?v=5`.
 
-## 8. Como tirar as etiquetas de "provisório"
+## 8. Marcas de revisão
 
-Enquanto a página tiver conteúdo provisório, aparecem etiquetas claras
-(como "A CONFIRMAR" e "FALTA O VÍDEO"). Quando tudo estiver pronto:
-
-1. Abra o `assets/js/config.js`.
-2. Troque `mostrarMarcasProvisorias: true` por `mostrarMarcasProvisorias: false`.
+A configuração `mostrarMarcasProvisorias: false` oculta as etiquetas.
+Confira também o conteúdo dos textos antes de publicar.
 
 ## 9. Como publicar no GitHub Pages (grátis)
 
@@ -160,18 +149,7 @@ caminho da página depende do endereço atual. Quando você registrar o domínio
 me chame que eu explico, passo a passo, o que configurar no registro.br e na
 tela **Settings → Pages** do GitHub.
 
-## 11. O que ainda falta (pendências)
+## 11. Conteúdo opcional
 
-Já resolvido: número do WhatsApp, Maria Clara, região de Parelhas, resposta
-sobre o som, resposta sobre recepções e eventos.
-
-Também já entraram: os ícones dos instrumentos, a foto do topo e as fotos do
-Davi e da Maria Clara.
-
-Ainda falta:
-
-- Com quanta antecedência o casal deve reservar (resposta da pergunta frequente)
-- Texto do selo do Encante Completo (hoje está "Mais escolhido")
-- Revisar os textos de apresentação do Davi e da Maria Clara
-- Vídeos na pasta `imagens/`: 2 a 3 arquivos
+- Arquivos MP4 para reproduzir as apresentações dentro da página
 - Depoimentos, quando os casais autorizarem
