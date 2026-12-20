@@ -162,42 +162,45 @@
 
   function montarVideos() {
     const lista = document.getElementById("lista-videos");
-    const videos = (CONFIG.videos || []).filter(function (item) { return item.arquivo || item.link; });
+    const videos = (CONFIG.videos || []).filter(function (item) { return item.arquivo; });
     document.getElementById("videos").hidden = videos.length === 0;
+    const dialogo = document.getElementById("apresentacao");
+    const video = document.getElementById("reprodutor");
+    const falha = document.getElementById("falha-video");
+    video.addEventListener("error", function () {
+      if (dialogo.open) falha.hidden = false;
+    });
+    document.getElementById("fechar-video").addEventListener("click", function () { dialogo.close(); });
+    dialogo.addEventListener("click", function (evento) {
+      if (evento.target === dialogo) dialogo.close();
+    });
+    dialogo.addEventListener("close", function () {
+      video.pause();
+      video.removeAttribute("src");
+      video.load();
+    });
+
     videos.forEach(function (item) {
-      const capa = document.createElement(item.arquivo ? "button" : "a");
+      const capa = document.createElement("button");
       capa.className = "video";
       const titulo = item.titulo || "Grupo Encante ao vivo";
       capa.innerHTML =
         (item.capa ? '<img src="' + texto(item.capa) + '" alt="" loading="lazy">' : "") +
         '<span class="tocar" aria-hidden="true"><svg class="simbolo"><use href="#play"></use></svg></span>' +
+        (item.duracao ? '<span class="duracao">' + texto(item.duracao) + "</span>" : "") +
         '<span class="faixa">' + (item.momento ? "<small>" + texto(item.momento) + "</small>" : "") +
         texto(titulo) + "</span>";
-      if (item.arquivo) {
-        capa.type = "button";
-        capa.setAttribute("aria-label", "Reproduzir " + titulo);
-        capa.addEventListener("click", function () {
-          const player = document.createElement("video");
-          player.className = "video";
-          player.controls = true;
-          player.playsInline = true;
-          player.src = item.arquivo;
-          player.setAttribute("aria-label", titulo);
-          player.addEventListener("play", function () {
-            lista.querySelectorAll("video").forEach(function (outro) {
-              if (outro !== player) outro.pause();
-            });
-          });
-          capa.replaceWith(player);
-          player.focus();
-          player.play().catch(function () { /* Controles nativos disponíveis. */ });
-        });
-      } else {
-        capa.href = item.link;
-        capa.target = "_blank";
-        capa.rel = "noopener";
-        capa.setAttribute("aria-label", "Assistir no Instagram — " + titulo);
-      }
+      capa.type = "button";
+      capa.setAttribute("aria-label", "Reproduzir " + titulo + (item.duracao ? " (" + item.duracao + ")" : ""));
+      capa.setAttribute("aria-haspopup", "dialog");
+      capa.addEventListener("click", function () {
+        document.getElementById("titulo-apresentacao").textContent = titulo;
+        falha.hidden = true;
+        video.poster = item.capa || "";
+        video.src = item.arquivo;
+        dialogo.showModal();
+        video.play().catch(function () { /* O visitante ainda pode usar os controles do vídeo. */ });
+      });
       lista.appendChild(capa);
     });
   }
@@ -304,6 +307,12 @@
      Formações (bases, destaques e o Encante Completo)
      --------------------------------------------------------------------- */
   function fotoFormacao(item) {
+    if (item.fotos && item.fotos.length) {
+      return '<div class="plano__grade">' + item.fotos.map(function (foto) {
+        return '<img loading="lazy" decoding="async" src="' + texto(foto.arquivo) +
+          '" alt="' + texto(foto.alt || "") + '">';
+      }).join("") + "</div>";
+    }
     if (!item.foto) {
       return '<div class="plano__figura" aria-hidden="true">' + icone(item.icone) + "</div>";
     }
@@ -555,12 +564,11 @@
      --------------------------------------------------------------------- */
   function montarGerais() {
     const instagram = CONFIG.instagram || {};
-    ["link-instagram", "link-instagram-rodape"].forEach(function (id) {
-      const elemento = document.getElementById(id);
-      if (!elemento || !instagram.link) return;
-      elemento.href = instagram.link;
-      if (id === "link-instagram-rodape") elemento.textContent = instagram.usuario || instagram.link;
-    });
+    const perfil = document.getElementById("link-instagram-rodape");
+    if (perfil && instagram.link) {
+      perfil.href = instagram.link;
+      perfil.textContent = instagram.usuario || instagram.link;
+    }
 
     const regiao = document.getElementById("rodape-regiao");
     if (regiao) regiao.textContent = CONFIG.regiao || "";

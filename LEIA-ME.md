@@ -46,20 +46,20 @@ foto tenha no máximo uns 1600 pixels de largura e uns 300 KB.
 
 ## 4. Como colocar os vídeos
 
-Os quatro cartões de **O Encante ao vivo** abrem os Reels do grupo no Instagram.
-Em `assets/js/config.js`, cada item de `videos` pode ter um `titulo`, um
-`momento`, uma `capa` local e um `link` para a publicação.
+Os quatro cartões de **O Encante ao vivo** reproduzem vídeos hospedados no
+próprio site. Só o vídeo escolhido é carregado, ao tocar na capa.
 
-Para tocar um vídeo diretamente na página, salve o MP4 em `imagens/` e
-acrescente `arquivo: "imagens/entrada-da-noiva.mp4",` ao item correspondente.
-O campo `arquivo` tem prioridade sobre `link`. Prefira vídeos verticais curtos e
-leves. O vídeo só começa quando a pessoa toca na capa.
+Salve o MP4 em `assets/videos/`. Na lista `videos` de `assets/js/config.js`,
+preencha `titulo`, `momento`, `capa` e `arquivo` com os dados do novo vídeo.
+Use um caminho como `assets/videos/entrada-da-noiva.mp4` e atualize o campo
+opcional `duracao` no formato `2:04`. Prefira vídeos verticais em H.264 com
+áudio AAC.
 
 Para comprimir um vídeo grande, instale o programa **HandBrake** (gratuito) ou,
 se preferir linha de comando com o ffmpeg instalado, use:
 
 ```bash
-ffmpeg -i entrada-original.mp4 -vcodec libx264 -crf 28 -preset slow -vf "scale=-2:1080" -acodec aac -b:a 128k saida.mp4
+ffmpeg -i entrada-original.mp4 -vcodec libx264 -crf 28 -preset slow -vf "scale=-2:1080" -acodec aac -b:a 128k -movflags +faststart saida.mp4
 ```
 
 Se ainda ficar acima de 10 MB, troque `-crf 28` por `-crf 30` (fica um pouco
@@ -86,9 +86,10 @@ Tudo isso está no `assets/js/config.js`, com comentário explicando cada parte.
   `depoimentos: []`. Só publique com autorização do casal.
 - **Formações:** ficam em três partes do config. `bases` são Essencial e
   Harmonia (etapa 1); `destaques` são Metais, Violino e Metais e violino
-  (etapa 2); `completo` é o Encante Completo, o da faixa azul com a foto do grupo.
-  Em todas dá para mudar nome, formação, descrição, foto (campo `foto`) e texto alternativo (campo `fotoAlt`). Lembre: **nenhum preço
-  na página**, nem "a partir de".
+  (etapa 2). A faixa azul do Encante Completo usa `completo`.
+  Para uma foto, use `foto` e `fotoAlt`. Para a dupla de Metais e violino
+  ou a grade de seis músicos do Encante Completo, edite a lista `fotos`.
+  Cada retrato tem um `arquivo` e uma descrição `alt`. Deixe os preços para o atendimento pelo WhatsApp.
 
 ## 7. Se uma alteração não aparecer no site publicado
 
@@ -97,13 +98,13 @@ vezes continuam mostrando a versão antiga. Por isso o `index.html` tem um
 número de versão nos endereços dos arquivos, assim:
 
 ```
-<link rel="stylesheet" href="assets/css/style.css?v=5">
-<script defer src="assets/js/config.js?v=5"></script>
-<script defer src="assets/js/app.js?v=5"></script>
+<link rel="stylesheet" href="assets/css/style.css?v=6">
+<script defer src="assets/js/config.js?v=6"></script>
+<script defer src="assets/js/app.js?v=6"></script>
 ```
 
 Quando precisar atualizar o cache, aumente os três números de versão
-juntos, por exemplo de `?v=5` para `?v=6`.
+juntos, por exemplo de `?v=6` para `?v=7`.
 
 ## 8. Marcas de revisão
 

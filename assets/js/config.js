@@ -66,32 +66,35 @@ const CONFIG = {
   ],
 
   /* 5) VÍDEOS
-     Use link para um Reel ou arquivo para um MP4 local. Se os dois
-     estiverem preenchidos, o MP4 toca na página. */
+     Salve o MP4 em assets/videos/. A duração é opcional, no formato min:seg. */
   videos: [
     {
       titulo: "Como és lindo",
       momento: "Cerimônia",
       capa: "imagens/site/reel-igreja.jpg",
-      link: "https://www.instagram.com/grupo_encante/reel/Ddg_tcOMDcC/"
+      arquivo: "assets/videos/como-es-lindo.mp4",
+      duracao: "2:04"
     },
     {
       titulo: "Cheiros de rosas",
       momento: "Com saxofone",
       capa: "imagens/site/reel-sax.jpg",
-      link: "https://www.instagram.com/grupo_encante/reel/Df4zCL2MHP9/"
+      arquivo: "assets/videos/cheiros-de-rosas.mp4",
+      duracao: "1:13"
     },
     {
       titulo: "A dança dos noivos",
       momento: "Recepção",
       capa: "imagens/site/reel-danca.jpg",
-      link: "https://www.instagram.com/grupo_encante/reel/DgVcTtVscBP/"
+      arquivo: "assets/videos/danca-dos-noivos.mp4",
+      duracao: "0:31"
     },
     {
       titulo: "Um convidado especial",
       momento: "Participação musical",
       capa: "imagens/site/reel-convidado.jpg",
-      link: "https://www.instagram.com/grupo_encante/reel/DgDI45ks-OI/"
+      arquivo: "assets/videos/convidado-especial.mp4",
+      duracao: "0:34"
     }
   ],
 
@@ -189,7 +192,7 @@ const CONFIG = {
       nome: "Metais",
       formacao: "Dois trompetes, com ou sem saxofone",
       descricao: "Os trompetes anunciam a entrada da noiva. O saxofone pode se juntar a eles.",
-      foto: "imagens/site/trompete.webp",
+      foto: "imagens/site/trompetista.webp",
       fotoAlt: "Trompetista do Grupo Encante tocando na igreja",
       icone: "trompete"
     },
@@ -197,16 +200,18 @@ const CONFIG = {
       nome: "Violino",
       formacao: "Violino à frente do altar",
       descricao: "Mais delicado e emocionante. Também brilha nas músicas instrumentais da cerimônia.",
-      foto: "imagens/site/violino.webp",
-      fotoAlt: "Imagem ilustrativa de um violino sobre o banco da igreja",
+      foto: "imagens/site/wellington-igreja.webp",
+      fotoAlt: "Wellington tocando violino na igreja",
       icone: "violino"
     },
     {
       nome: "Metais e violino",
       formacao: "Trompetes, saxofone e violino",
       descricao: "A força dos metais com a delicadeza do violino, no mesmo momento.",
-      foto: "imagens/site/metais-violino.webp",
-      fotoAlt: "Imagem ilustrativa de um trompete e um violino",
+      fotos: [
+        { arquivo: "imagens/site/trompete-retrato.webp", alt: "Trompetista do Encante na igreja" },
+        { arquivo: "imagens/site/wellington-retrato.webp", alt: "Wellington com o violino" }
+      ],
       icone: "metaisEviolino"
     }
   ],
@@ -221,8 +226,14 @@ const CONFIG = {
     nome: "Encante Completo",
     formacao: "Duas vozes, violão, teclado, dois trompetes, saxofone e violino",
     descricao: "As vozes e o violão se unem ao teclado, aos metais e ao violino em arranjos para toda a cerimônia.",
-    foto: "imagens/site/encante-cerimonia.webp",
-    fotoAlt: "Vozes, violão e teclado do Grupo Encante em uma cerimônia",
+    fotos: [
+      { arquivo: "imagens/site/davi-violao.webp", alt: "Davi cantando e tocando violão" },
+      { arquivo: "imagens/site/maria-palco.webp", alt: "Maria Clara cantando no palco" },
+      { arquivo: "imagens/site/tecladista.webp", alt: "Tecladista do Encante na cerimônia" },
+      { arquivo: "imagens/site/trompete-retrato.webp", alt: "Trompetista tocando na igreja" },
+      { arquivo: "imagens/site/saxofonista.webp", alt: "Saxofonista diante do altar" },
+      { arquivo: "imagens/site/wellington-violino.webp", alt: "Wellington tocando violino" }
+    ],
     icone: "selo",
     selo: ""
   },
